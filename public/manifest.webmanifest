@@ -1,0 +1,21 @@
+{
+  "id": "/",
+  "name": "Plumbo Kenya — Plumbing Services",
+  "short_name": "Plumbo",
+  "description": "Request trusted plumbing repairs, installations and emergency help across Kenya.",
+  "lang": "en-KE",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#fffefa",
+  "theme_color": "#087e79",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
