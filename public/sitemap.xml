@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://plumbo.com/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://plumbo.com/plumbers/nairobi</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://plumbo.com/plumbers/mombasa</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://plumbo.com/plumbers/kisumu</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://plumbo.com/plumbers/nakuru</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://plumbo.com/plumbers/naivasha</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://plumbo.com/plumbers/eldoret</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://plumbo.com/plumbers/thika</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+</urlset>
