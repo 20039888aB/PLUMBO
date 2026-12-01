@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowDown, ArrowRight, BadgeCheck, Bath, CalendarDays, Check, ChevronDown, Clock3, Droplets, House, Phone, ShieldCheck, Sparkles, Star, Wrench, X, Zap } from "lucide-react";
+import { ArrowDown, ArrowRight, BadgeCheck, Bath, CalendarDays, Check, ChevronDown, Clock3, Droplets, House, MapPinned, Phone, ShieldCheck, Sparkles, Star, Users, Wrench, X, Zap } from "lucide-react";
 import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -70,7 +70,7 @@ export default function Index() {
     <div className="topline"><span><span className="live-dot"/> Here for you, day or night</span><button onClick={() => { setBookOpen(true); setSuccess(""); }}>Need help now? Request emergency service <ArrowRight size={13}/></button></div>
     <header className="nav wrap">
       <Link className="brand" to="/"><span className="brand-mark"><Droplets size={23} strokeWidth={2.4}/></span><span>plum<span>bo</span><small>KENYA PLUMBING</small></span></Link>
-      <nav><Link to="/services">Our services</Link><Link to="/how-it-works">How it works</Link><Link to="/directory">Verified plumbers</Link><Link to="/plumbers/nairobi">Service areas</Link></nav>
+      <nav><Link to="/services"><Wrench className="nav-icon" size={15}/>Our services</Link><Link to="/how-it-works"><ArrowRight className="nav-icon" size={15}/>How it works</Link><Link to="/directory"><Users className="nav-icon" size={15}/>Verified plumbers</Link><Link to="/plumbers/nairobi"><MapPinned className="nav-icon" size={15}/>Service areas</Link></nav>
       <Link className="button button-dark nav-book" to="/book">Book a plumber <ArrowRight size={16}/></Link>
       <button className="mobile-phone" aria-label="Book a plumber" onClick={() => { setBookOpen(true); setSuccess(""); }}><Phone size={18}/></button>
     </header>

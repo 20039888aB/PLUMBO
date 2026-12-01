@@ -4,6 +4,7 @@ import "./globals.css";
 import "./plumbo.css";
 import "./multipage.css";
 import "./booking.css";
+import "./nav-effects.css";
 import "./palette.css";
 import "./account.css";
 import "./admin-extra.css";
