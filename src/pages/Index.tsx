@@ -13,7 +13,7 @@ const now = new Date();
 const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
 
 export default function Index() {
-  const [bookOpen, setBookOpen] = useState(new URLSearchParams(window.location.search).get("booking") === "1");
+  const [bookOpen, setBookOpen] = useState(window.location.pathname === "/book" || new URLSearchParams(window.location.search).get("booking") === "1");
   const [chosen, setChosen] = useState("Leak & pipe repair");
   const [urgent, setUrgent] = useState(false);
   const [sending, setSending] = useState(false);
@@ -69,8 +69,8 @@ export default function Index() {
     <div className="topline"><span><span className="live-dot"/> Here for you, day or night</span><button onClick={() => { setBookOpen(true); setSuccess(""); }}>Need help now? Request emergency service <ArrowRight size={13}/></button></div>
     <header className="nav wrap">
       <a className="brand" href="#home"><span className="brand-mark"><Droplets size={23} strokeWidth={2.4}/></span><span>plum<span>bo</span><small>KENYA PLUMBING</small></span></a>
-      <nav><a href="#services">Our services</a><a href="#how">How it works</a><a href="#trust">Our promise</a><a href="/plumbers/nairobi">Service areas</a></nav>
-      <button className="button button-dark nav-book" onClick={() => { setBookOpen(true); setSuccess(""); }}>Book a plumber <ArrowRight size={16}/></button>
+      <nav><a href="/services">Our services</a><a href="/how-it-works">How it works</a><a href="/directory">Verified plumbers</a><a href="/plumbers/nairobi">Service areas</a></nav>
+      <a className="button button-dark nav-book" href="/book">Book a plumber <ArrowRight size={16}/></a>
       <button className="mobile-phone" aria-label="Book a plumber" onClick={() => { setBookOpen(true); setSuccess(""); }}><Phone size={18}/></button>
     </header>
 

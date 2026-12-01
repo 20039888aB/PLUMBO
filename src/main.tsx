@@ -2,6 +2,7 @@ import { createRoot } from "react-dom/client";
 import App from "./App.tsx";
 import "./globals.css";
 import "./plumbo.css";
+import "./multipage.css";
 import "./palette.css";
 import "./account.css";
 import "./admin-extra.css";
