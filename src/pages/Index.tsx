@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { ArrowDown, ArrowRight, BadgeCheck, Bath, CalendarDays, Check, ChevronDown, Clock3, Droplets, House, Phone, ShieldCheck, Sparkles, Star, Wrench, X, Zap } from "lucide-react";
+import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 
 type Service = { name: string; description: string; price: string; icon: typeof Droplets };
@@ -13,7 +14,7 @@ const now = new Date();
 const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
 
 export default function Index() {
-  const [bookOpen, setBookOpen] = useState(window.location.pathname === "/book" || new URLSearchParams(window.location.search).get("booking") === "1");
+  const [bookOpen, setBookOpen] = useState(new URLSearchParams(window.location.search).get("booking") === "1");
   const [chosen, setChosen] = useState("Leak & pipe repair");
   const [urgent, setUrgent] = useState(false);
   const [sending, setSending] = useState(false);
@@ -68,9 +69,9 @@ export default function Index() {
   return <main className="site-shell">
     <div className="topline"><span><span className="live-dot"/> Here for you, day or night</span><button onClick={() => { setBookOpen(true); setSuccess(""); }}>Need help now? Request emergency service <ArrowRight size={13}/></button></div>
     <header className="nav wrap">
-      <a className="brand" href="#home"><span className="brand-mark"><Droplets size={23} strokeWidth={2.4}/></span><span>plum<span>bo</span><small>KENYA PLUMBING</small></span></a>
-      <nav><a href="/services">Our services</a><a href="/how-it-works">How it works</a><a href="/directory">Verified plumbers</a><a href="/plumbers/nairobi">Service areas</a></nav>
-      <a className="button button-dark nav-book" href="/book">Book a plumber <ArrowRight size={16}/></a>
+      <Link className="brand" to="/"><span className="brand-mark"><Droplets size={23} strokeWidth={2.4}/></span><span>plum<span>bo</span><small>KENYA PLUMBING</small></span></Link>
+      <nav><Link to="/services">Our services</Link><Link to="/how-it-works">How it works</Link><Link to="/directory">Verified plumbers</Link><Link to="/plumbers/nairobi">Service areas</Link></nav>
+      <Link className="button button-dark nav-book" to="/book">Book a plumber <ArrowRight size={16}/></Link>
       <button className="mobile-phone" aria-label="Book a plumber" onClick={() => { setBookOpen(true); setSuccess(""); }}><Phone size={18}/></button>
     </header>
 

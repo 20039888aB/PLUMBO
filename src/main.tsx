@@ -3,6 +3,7 @@ import App from "./App.tsx";
 import "./globals.css";
 import "./plumbo.css";
 import "./multipage.css";
+import "./booking.css";
 import "./palette.css";
 import "./account.css";
 import "./admin-extra.css";

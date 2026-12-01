@@ -7,6 +7,7 @@ import Index from "./pages/Index";
 import ServiceArea from "./pages/ServiceArea";
 import Services from "./pages/Services";
 import HowItWorks from "./pages/HowItWorks";
+import Booking from "./pages/Booking";
 import Auth from "./pages/Auth";
 import PlumberApply from "./pages/PlumberApply";
 import Plumbers from "./pages/Plumbers";
@@ -27,7 +28,7 @@ const App = () => (
           <Route path="/plumbers/:city" element={<ServiceArea />} />
           <Route path="/services" element={<Services />} />
           <Route path="/how-it-works" element={<HowItWorks />} />
-          <Route path="/book" element={<Index />} />
+          <Route path="/book" element={<Booking />} />
           <Route path="/directory" element={<Plumbers />} />
           <Route path="/feedback" element={<Feedback />} />
           <Route path="/auth/:mode" element={<Auth />} />
