@@ -9,6 +9,7 @@ import "./images.css";
 import "./palette.css";
 import "./account.css";
 import "./account-menu.css";
+import "./marketplace.css";
 import "./admin-extra.css";
 
 createRoot(document.getElementById("root")!).render(<App />);

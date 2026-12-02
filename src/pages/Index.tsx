@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { ArrowDown, ArrowRight, BadgeCheck, Bath, CalendarDays, Check, ChevronDown, Clock3, Droplets, House, MapPinned, Phone, ShieldCheck, Sparkles, Star, Users, Wrench, X, Zap } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import AccountMenu from "@/components/AccountMenu";
 
@@ -15,6 +15,7 @@ const now = new Date();
 const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
 
 export default function Index() {
+  const navigate = useNavigate();
   const [bookOpen, setBookOpen] = useState(new URLSearchParams(window.location.search).get("booking") === "1");
   const [chosen, setChosen] = useState("Leak & pipe repair");
   const [urgent, setUrgent] = useState(false);
@@ -37,6 +38,8 @@ export default function Index() {
       tag.content = content;
     }
   }, []);
+
+  useEffect(() => { if (bookOpen) navigate("/book"); }, [bookOpen, navigate]);
 
   async function submitBooking(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
