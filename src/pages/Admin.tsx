@@ -24,12 +24,12 @@ export default function Admin() {
     if (!current.user || !current.profile?.is_admin) return navigate("/auth/sign-in", { state: { from: "/admin" } });
     setProfile(current.profile);
     const [{ data: plumberData, error: plumberError }, { data: feedbackData }, { data: adminData }] = await Promise.all([
-      supabase.from("plumber_profiles").select("*").order("created_at", { ascending: false }),
+      supabase.rpc("get_admin_plumber_applications"),
       supabase.from("feedback").select("*").order("created_at", { ascending: false }),
       supabase.from("profiles").select("id, full_name, email, account_type, is_admin").eq("is_admin", true).order("created_at"),
     ]);
     if (plumberError) setError(plumberError.message);
-    setPlumbers(plumberData ?? []);
+    setPlumbers((plumberData ?? []) as Plumber[]);
     setFeedback(feedbackData ?? []);
     setAdmins((adminData ?? []) as Profile[]);
   }
