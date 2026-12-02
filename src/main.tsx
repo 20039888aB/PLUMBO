@@ -8,6 +8,7 @@ import "./nav-effects.css";
 import "./images.css";
 import "./palette.css";
 import "./account.css";
+import "./account-menu.css";
 import "./admin-extra.css";
 
 createRoot(document.getElementById("root")!).render(<App />);

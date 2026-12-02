@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { ArrowDown, ArrowRight, BadgeCheck, Bath, CalendarDays, Check, ChevronDown, Clock3, Droplets, House, MapPinned, Phone, ShieldCheck, Sparkles, Star, Users, Wrench, X, Zap } from "lucide-react";
 import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
+import AccountMenu from "@/components/AccountMenu";
 
 type Service = { name: string; description: string; price: string; icon: typeof Droplets };
 const services: Service[] = [
@@ -71,7 +72,7 @@ export default function Index() {
     <header className="nav wrap">
       <Link className="brand" to="/"><span className="brand-mark"><Droplets size={23} strokeWidth={2.4}/></span><span>plum<span>bo</span><small>KENYA PLUMBING</small></span></Link>
       <nav><Link to="/services"><Wrench className="nav-icon" size={15}/>Our services</Link><Link to="/how-it-works"><ArrowRight className="nav-icon" size={15}/>How it works</Link><Link to="/directory"><Users className="nav-icon" size={15}/>Verified plumbers</Link><Link to="/plumbers/nairobi"><MapPinned className="nav-icon" size={15}/>Service areas</Link></nav>
-      <Link className="button button-dark nav-book" to="/book">Book a plumber <ArrowRight size={16}/></Link>
+      <div className="nav-account"><AccountMenu/><Link className="button button-dark nav-book" to="/book">Book a plumber <ArrowRight size={16}/></Link></div>
       <button className="mobile-phone" aria-label="Book a plumber" onClick={() => { setBookOpen(true); setSuccess(""); }}><Phone size={18}/></button>
     </header>
 
